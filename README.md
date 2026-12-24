@@ -1,55 +1,60 @@
-<p align="center">
-  <img src="cover.png" alt="roomflow cover" width="100%" />
-</p>
+<div align="center">
+  <img src="cover.png" alt="RoomFlow Cover" width="100%" />
 
-# ROOMFLOW
+  <h1>🏨 RoomFlow</h1>
+  <p><b>Hotel and guesthouse reservation, guest, and room management system built with PHP MVC and MySQL.</b></p>
 
-## Descrição
-O **ROOMFLOW** é um sistema desenvolvido para otimizar a gestão de reservas de quartos e controle de hóspedes em hotéis e pousadas. Com uma interface intuitiva, a plataforma permite o cadastro e gerenciamento de reservas, visualização da disponibilidade de quartos, capacidade do estabelecimento e serviços adicionais, tornando a administração mais eficiente e organizada.
-
-## Funcionalidades
-- 📅 **Gestão de Reservas**: Cadastro e controle de reservas em tempo real.
-- 👤 **Cadastro de Hóspedes**: Registro de informações de forma rápida e segura.
-- 🏨 **Disponibilidade de Quartos**: Visualização clara da ocupação e capacidade do hotel.
-- ⚡ **Acesso Rápido às Informações**: Interface intuitiva para administradores e funcionários.
-- 📊 **Relatórios e Análises**: Dados e métricas para otimização da gestão.
-
-## Tecnologias Utilizadas
-- **Frontend**: HTML, CSS, JS, BootStrap
-- **Backend**: PHP (Puro)
-- **Banco de Dados**: MySQL
-
-## Instalação e Uso
-
-# Roomflow
-
-## Como configurar o projeto
-
-### 1. Clonar este repositório
-```bash
-git clone https://github.com/Da6-Dev/roomflow.git
-```
-
-### 2. Acessar o diretório do projeto
-```bash
-cd RoomFlow
-```
-
-### 3. Configurar um servidor local
-Para rodar a aplicação, utilize um servidor local como Apache ou Nginx.
-
-#### Opções:
-- **XAMPP**: Copie os arquivos do projeto para a pasta `htdocs` e inicie o Apache.
-- **Laragon**: Adicione o projeto ao Laragon e inicie o servidor.
-
-### 4. Acessar a aplicação
-Após configurar o servidor, acesse a aplicação no navegador:
-```bash
-http://localhost/RoomFlow/
-```
-
-## Licença
-Este projeto está sob a licença MIT. Sinta-se à vontade para utilizá-lo e modificá-lo conforme necessário.
+  <p>
+    <img src="https://img.shields.io/badge/PHP-MVC-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP MVC" />
+    <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
+    <img src="https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" alt="Bootstrap" />
+    <a href="https://da6-dev.github.io/roomflow/" target="_blank">
+      <img src="https://img.shields.io/badge/Frontend%20Demo-2563EB?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Demo" />
+    </a>
+    <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License" />
+  </p>
+</div>
 
 ---
-✨ **ROOMFLOW - Facilitando a Gestão de Hospedagem!** ✨
+
+## 📋 Sobre o Projeto
+
+O **RoomFlow** é um sistema desenvolvido para otimizar a gestão de reservas de quartos e controle de hóspedes em hotéis e pousadas. Com uma interface intuitiva, a plataforma permite o cadastro e gerenciamento de reservas, visualização da disponibilidade de quartos, capacidade do estabelecimento e serviços adicionais.
+
+## ✨ Funcionalidades
+
+- 📅 **Gestão de Reservas:** Cadastro e controle de reservas em tempo real.
+- 👤 **Cadastro de Hóspedes:** Registro organizado de informações dos hóspedes.
+- 🏨 **Disponibilidade de Quartos:** Visualização clara da ocupação e capacidade.
+- ⚡ **Acesso Rápido:** Interface intuitiva para administradores e funcionários.
+- 📊 **Relatórios e Análises:** Dados e métricas para apoio à gestão.
+
+## 🛠️ Tecnologias Utilizadas
+
+- **Frontend:** HTML, CSS, JavaScript, Bootstrap
+- **Backend:** PHP (arquitetura MVC)
+- **Banco de Dados:** MySQL
+
+## 🚀 Instalação e Uso Local
+
+### 1. Clonar o repositório
+```bash
+git clone https://github.com/Da6-Dev/roomflow.git
+cd roomflow
+```
+
+### 2. Configurar o servidor local e banco de dados
+Use um ambiente com Apache/Nginx + PHP + MySQL (como **XAMPP** ou **Laragon**):
+- Coloque os arquivos no diretório público do servidor (`htdocs` ou `www`).
+- Importe o arquivo `roomflow.sql` no seu MySQL.
+
+### 3. Acessar a aplicação
+```text
+http://localhost/roomflow/
+```
+
+> 💡 Quer apenas visualizar a interface? Confira a [demo estática do frontend](https://da6-dev.github.io/roomflow/).
+
+## 📄 Licença
+
+Este projeto está sob a licença [MIT](LICENSE).
