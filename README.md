@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="cover.png" alt="RoomFlow Cover" width="100%" />
+  <img src="cover.png?v=2" alt="RoomFlow Cover" width="100%" />
 
   <h1>🏨 RoomFlow</h1>
   <p><b>Hotel and guesthouse reservation, guest, and room management system built with PHP MVC and MySQL.</b></p>
