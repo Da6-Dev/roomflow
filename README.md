@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="cover.png" alt="roomflow cover" width="100%" />
+</p>
+
 # ROOMFLOW
 
 ## Descrição
