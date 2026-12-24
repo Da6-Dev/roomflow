@@ -12,10 +12,25 @@
       <img src="https://img.shields.io/badge/Frontend%20Demo-2563EB?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Demo" />
     </a>
     <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License" />
+    <a href="https://github.com/Da6-Dev/roomflow/actions/workflows/php-lint.yml"><img src="https://github.com/Da6-Dev/roomflow/actions/workflows/php-lint.yml/badge.svg" alt="PHP Lint" /></a>
   </p>
+  <p><a href="README.en.md">🇺🇸 Read in English</a></p>
 </div>
 
 ---
+
+## 🏗️ Arquitetura (MVC)
+
+```mermaid
+flowchart LR
+  U["Browser (Bootstrap)"] --> R["Router (index.php)"]
+  R --> C["Controllers"]
+  C --> V["Validators"]
+  C --> M["Models"]
+  M --> DB[("MySQL")]
+  C --> VW["Views"]
+  VW --> U
+```
 
 ## 📋 Sobre o Projeto
 
