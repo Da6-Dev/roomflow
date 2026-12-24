@@ -254,15 +254,29 @@ class AccommodationsModel extends Database
         $uploadDir = 'Public/uploads/acomodacoes/';
         if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
 
+        $extensoesPermitidas = [
+            'image/jpeg' => 'jpg',
+            'image/png'  => 'png',
+            'image/webp' => 'webp',
+        ];
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
         $capa_definida = !$definirPrimeiraComoCapa;
 
         $query = "INSERT INTO imagens_acomodacoes (acomodacao_id, nome_arquivo, caminho_arquivo, capa_acomodacao) VALUES (:acomodacao_id, :nome_arquivo, :caminho_arquivo, :capa_acomodacao)";
         $stmt = $this->pdo->prepare($query);
 
         foreach ($imagensData['tmp_name'] as $key => $tmp) {
-            if ($imagensData['error'][$key] === UPLOAD_ERR_OK) {
-                $nome_original = basename($imagensData['name'][$key]);
-                $caminho = $uploadDir . uniqid() . "_" . $nome_original;
+            if (($imagensData['error'][$key] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
+                $size = $imagensData['size'][$key] ?? 0;
+                if ($size <= 0 || $size > 5 * 1024 * 1024 || !is_uploaded_file($tmp)) {
+                    continue;
+                }
+                $mime = $finfo->file($tmp);
+                if (!$mime || !isset($extensoesPermitidas[$mime])) {
+                    continue;
+                }
+                $nomeSeguro = bin2hex(random_bytes(16)) . '.' . $extensoesPermitidas[$mime];
+                $caminho = $uploadDir . $nomeSeguro;
 
                 if (move_uploaded_file($tmp, $caminho)) {
                     $capa = $capa_definida ? 0 : 1;
@@ -270,7 +284,7 @@ class AccommodationsModel extends Database
 
                     $stmt->execute([
                         ":acomodacao_id" => $accommodationId,
-                        ":nome_arquivo" => $nome_original,
+                        ":nome_arquivo" => $nomeSeguro,
                         ":caminho_arquivo" => $caminho,
                         ":capa_acomodacao" => $capa
                     ]);
@@ -287,14 +301,21 @@ class AccommodationsModel extends Database
         $queryDelete = "DELETE FROM imagens_acomodacoes WHERE id = :id";
         $stmtDelete = $this->pdo->prepare($queryDelete);
 
+        $baseDir = realpath('Public/uploads/acomodacoes/');
         foreach ($idsParaDeletar as $deleteId) {
-            $stmtSelect->execute([':id' => $deleteId]);
+            $idInt = filter_var($deleteId, FILTER_VALIDATE_INT);
+            if (!$idInt) continue;
+
+            $stmtSelect->execute([':id' => $idInt]);
             $imagem = $stmtSelect->fetch(PDO::FETCH_ASSOC);
 
-            if ($imagem && file_exists($imagem['caminho_arquivo'])) {
-                unlink($imagem['caminho_arquivo']);
+            if ($imagem && $baseDir) {
+                $alvo = realpath($imagem['caminho_arquivo']);
+                if ($alvo && strpos($alvo, $baseDir . DIRECTORY_SEPARATOR) === 0 && is_file($alvo)) {
+                    unlink($alvo);
+                }
             }
-            $stmtDelete->execute([':id' => $deleteId]);
+            $stmtDelete->execute([':id' => $idInt]);
         }
     }
 

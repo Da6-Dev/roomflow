@@ -35,9 +35,9 @@ $alert = get_alert_details($_GET['msg'] ?? '');
     <div class="row">
         <div class="col-12">
             <?php if ($alert): ?>
-                <div class="alert <?php echo $alert['class']; ?> text-white alert-dismissible fade show" role="alert" id="alertMessage">
+                <div class="alert <?php echo htmlspecialchars($alert['class'], ENT_QUOTES, 'UTF-8'); ?> text-white alert-dismissible fade show" role="alert" id="alertMessage">
                     <span class="alert-icon align-middle"><i class="material-symbols-rounded">check_circle</i></span>
-                    <span class="alert-text"><strong><?php echo $alert['class'] === 'alert-success' ? 'Sucesso!' : 'Atenção!'; ?></strong> <?php echo $alert['message']; ?></span>
+                    <span class="alert-text"><strong><?php echo $alert['class'] === 'alert-success' ? 'Sucesso!' : 'Atenção!'; ?></strong> <?php echo htmlspecialchars($alert['message'], ENT_QUOTES, 'UTF-8'); ?></span>
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 </div>
             <?php endif; ?>
@@ -84,16 +84,16 @@ $alert = get_alert_details($_GET['msg'] ?? '');
                                             <p class="text-sm text-secondary mb-0"><?php echo htmlspecialchars($guest['telefone']); ?></p>
                                         </td>
                                         <td class="align-middle text-center">
-                                            <span class="text-secondary text-sm font-weight-bold"><?php echo formatarCPF($guest['documento']); ?></span>
+                                            <span class="text-secondary text-sm font-weight-bold"><?php echo htmlspecialchars(formatarCPF($guest['documento']), ENT_QUOTES, 'UTF-8'); ?></span>
                                         </td>
                                         <td class="align-middle text-center text-sm">
-                                            <form action="/RoomFlow/Hospedes/Deletar" method="POST" id="form-delete-<?php echo $guest['id']; ?>" class="d-none">
-                                                <input type="hidden" name="id" value="<?php echo $guest['id']; ?>">
+                                            <form action="/RoomFlow/Hospedes/Deletar" method="POST" id="form-delete-<?php echo (int) $guest['id']; ?>" class="d-none">
+                                                <input type="hidden" name="id" value="<?php echo (int) $guest['id']; ?>">
                                             </form>
-                                            <a href="/RoomFlow/Hospedes/<?php echo $guest['id']; ?>" class="text-secondary" data-bs-toggle="tooltip" data-bs-placement="top" title="Editar Hóspede">
+                                            <a href="/RoomFlow/Hospedes/<?php echo (int) $guest['id']; ?>" class="text-secondary" data-bs-toggle="tooltip" data-bs-placement="top" title="Editar Hóspede">
                                                 <i class="material-symbols-rounded">edit</i>
                                             </a>
-                                            <a href="#" class="text-danger ms-2" onclick="confirmDelete(<?php echo $guest['id']; ?>, '<?php echo htmlspecialchars(addslashes($guest['nome'])); ?>')" data-bs-toggle="tooltip" data-bs-placement="top" title="Excluir Hóspede">
+                                            <a href="#" class="text-danger ms-2" onclick="confirmDelete(<?php echo (int) $guest['id']; ?>, <?php echo htmlspecialchars(json_encode($guest['nome']), ENT_QUOTES, 'UTF-8'); ?>)" data-bs-toggle="tooltip" data-bs-placement="top" title="Excluir Hóspede">
                                                 <i class="material-symbols-rounded">delete</i>
                                             </a>
                                         </td>

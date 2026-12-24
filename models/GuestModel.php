@@ -185,9 +185,14 @@ class GuestModel extends Database
         if (isset($dados['imagem']) && $dados['imagem']['error'] === UPLOAD_ERR_OK) {
             $novaImagem = $this->uploadImagem($dados['imagem']);
             if ($novaImagem) {
-                // Deleta a imagem antiga se não for a padrão
-                if ($nomeImagem && $nomeImagem != 'default.png' && file_exists(__DIR__ . '/../Public/uploads/hospedes/' . $nomeImagem)) {
-                    unlink(__DIR__ . '/../Public/uploads/hospedes/' . $nomeImagem);
+                // Deleta a imagem antiga garantindo confinamento no diretório de uploads
+                $uploadDir = realpath(__DIR__ . '/../Public/uploads/hospedes/');
+                $arquivoAntigo = $nomeImagem ? basename($nomeImagem) : '';
+                if ($uploadDir && $arquivoAntigo && $arquivoAntigo !== 'default.png') {
+                    $caminhoAntigo = realpath($uploadDir . DIRECTORY_SEPARATOR . $arquivoAntigo);
+                    if ($caminhoAntigo && strpos($caminhoAntigo, $uploadDir . DIRECTORY_SEPARATOR) === 0 && is_file($caminhoAntigo)) {
+                        unlink($caminhoAntigo);
+                    }
                 }
                 return $novaImagem;
             }
@@ -198,14 +203,29 @@ class GuestModel extends Database
     private function uploadImagem($arquivo)
     {
         $uploadDir = __DIR__ . '/../Public/uploads/hospedes/';
-        if (!is_dir($uploadDir)) mkdir($uploadDir, 0775, true);
+        if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
 
         if (!is_writable($uploadDir)) {
             error_log("ERRO: O diretório de upload não tem permissão de escrita: " . $uploadDir);
             return null;
         }
 
-        $nomeArquivo = uniqid() . '-' . basename($arquivo['name']);
+        // Limite de 5 MB e validação estrita de MIME real (evita upload de PHP/RCE)
+        if (($arquivo['size'] ?? 0) <= 0 || $arquivo['size'] > 5 * 1024 * 1024) {
+            return null;
+        }
+        $extensoesPermitidas = [
+            'image/jpeg' => 'jpg',
+            'image/png'  => 'png',
+            'image/webp' => 'webp',
+        ];
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $mime = $finfo->file($arquivo['tmp_name']);
+        if (!$mime || !isset($extensoesPermitidas[$mime])) {
+            return null;
+        }
+
+        $nomeArquivo = bin2hex(random_bytes(16)) . '.' . $extensoesPermitidas[$mime];
         $caminhoDestino = $uploadDir . $nomeArquivo;
 
         if (move_uploaded_file($arquivo['tmp_name'], $caminhoDestino)) {
