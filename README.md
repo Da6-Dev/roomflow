@@ -23,7 +23,7 @@ O **ROOMFLOW** é um sistema desenvolvido para otimizar a gestão de reservas de
 
 ### 1. Clonar este repositório
 ```bash
-git clone https://github.com/Da6-Dev/RoomFlow.git
+git clone https://github.com/Da6-Dev/roomflow.git
 ```
 
 ### 2. Acessar o diretório do projeto

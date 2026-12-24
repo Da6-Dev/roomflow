@@ -1,0 +1,17 @@
+# Uploads (mantém apenas .htaccess de segurança)
+Public/uploads/*
+!Public/uploads/.htaccess
+
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
